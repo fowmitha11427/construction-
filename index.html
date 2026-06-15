@@ -1,0 +1,1893 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TitanBuild Constructions - Building Excellence. Creating Tomorrow. Premium residential, commercial, industrial, and infrastructure construction services with 20+ years of experience.">
+    <meta name="keywords" content="construction, building, residential, commercial, industrial, renovation, architecture, project management">
+    <meta name="author" content="TitanBuild Constructions">
+    <title>TitanBuild Constructions | Building Excellence. Creating Tomorrow.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'construction': '#F97316',
+                        'charcoal': '#111827',
+                        'steel': '#374151',
+                    },
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Loading Screen */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #111827;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader-wrapper.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 2rem;
+        }
+
+        .loader-logo span {
+            color: #F97316;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 4px;
+            background: #374151;
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .loader-bar::after {
+            content: '';
+            display: block;
+            width: 50%;
+            height: 100%;
+            background: #F97316;
+            border-radius: 2px;
+            animation: loading 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(300%); }
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.95) 0%, rgba(55, 65, 81, 0.85) 100%),
+                        url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F97316' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Navbar */
+        .navbar {
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar.scrolled {
+            background: rgba(17, 24, 39, 0.98) !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #F97316;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Service Cards */
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(249, 115, 22, 0.15);
+        }
+
+        .service-card:hover .service-icon {
+            background: #F97316;
+            color: #fff;
+        }
+
+        .service-icon {
+            transition: all 0.4s ease;
+        }
+
+        /* Project Cards */
+        .project-card {
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-card:hover .project-img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-img {
+            transition: transform 0.6s ease;
+        }
+
+        /* Process Timeline */
+        .timeline-item {
+            position: relative;
+        }
+
+        .timeline-circle {
+            transition: all 0.4s ease;
+        }
+
+        .timeline-item:hover .timeline-circle {
+            background: #F97316;
+            color: #fff;
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Testimonial Carousel */
+        .testimonial-slider {
+            overflow: hidden;
+        }
+
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 1rem;
+        }
+
+        /* Counter Animation */
+        .counter-box {
+            transition: all 0.3s ease;
+        }
+
+        .counter-box:hover {
+            transform: scale(1.05);
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-top: 1rem;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        /* Form Styles */
+        .form-input {
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            border-color: #F97316;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+        }
+
+        /* Back to Top */
+        .back-to-top {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Sticky CTA */
+        .sticky-cta {
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .sticky-cta.visible {
+            transform: translateX(0);
+        }
+
+        /* Why Choose Us */
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: #fff;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Floating shapes */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Pulse animation */
+        .pulse-ring {
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Stats counter */
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #F97316;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #EA580C;
+        }
+
+        /* Button hover effects */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        /* Parallax helper */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (max-width: 768px) {
+            .parallax-bg, .hero-section {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+
+    <!-- Loading Screen -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">
+            <div class="loader-logo">TITAN<span>BUILD</span></div>
+            <p class="text-gray-400 mb-4 font-inter text-sm">Building Excellence...</p>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed top-0 left-0 w-full z-50 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-construction rounded-lg flex items-center justify-center">
+                        <i class="fas fa-building text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold font-poppins text-white">TITAN<span class="text-construction">BUILD</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-white text-sm font-medium hover:text-construction">Home</a>
+                    <a href="#about" class="nav-link text-white text-sm font-medium hover:text-construction">About</a>
+                    <a href="#services" class="nav-link text-white text-sm font-medium hover:text-construction">Services</a>
+                    <a href="#projects" class="nav-link text-white text-sm font-medium hover:text-construction">Projects</a>
+                    <a href="#process" class="nav-link text-white text-sm font-medium hover:text-construction">Process</a>
+                    <a href="#testimonials" class="nav-link text-white text-sm font-medium hover:text-construction">Testimonials</a>
+                    <a href="#contact" class="nav-link text-white text-sm font-medium hover:text-construction">Contact</a>
+                    <a href="#quote" class="btn-primary bg-construction text-white px-6 py-2.5 rounded-lg font-semibold text-sm hover:bg-orange-600 transform hover:scale-105 transition-all">
+                        Request Quote
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-white text-2xl" id="mobileMenuBtn" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu fixed top-0 right-0 w-80 h-full bg-charcoal z-50 p-8" id="mobileMenu">
+            <button class="absolute top-6 right-6 text-white text-2xl" id="mobileMenuClose" aria-label="Close mobile menu">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="mt-16 space-y-6">
+                <a href="#home" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">Home</a>
+                <a href="#about" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">About</a>
+                <a href="#services" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">Services</a>
+                <a href="#projects" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">Projects</a>
+                <a href="#process" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">Process</a>
+                <a href="#testimonials" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">Testimonials</a>
+                <a href="#contact" class="block text-white text-lg font-medium hover:text-construction transition-colors mobile-link">Contact</a>
+                <a href="#quote" class="block bg-construction text-white px-6 py-3 rounded-lg font-semibold text-center mt-8 mobile-link">Request Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section flex items-center" id="home">
+        <div class="hero-content w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="fade-up">
+                            <span class="inline-block bg-construction/20 text-construction px-4 py-2 rounded-full text-sm font-semibold mb-6 border border-construction/30">
+                                <i class="fas fa-hard-hat mr-2"></i>Award-Winning Construction Company
+                            </span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold font-poppins text-white leading-tight fade-up" style="transition-delay: 0.1s">
+                            Building Excellence.<br>
+                            <span class="gradient-text">Creating Tomorrow.</span>
+                        </h1>
+                        <p class="text-gray-300 text-lg sm:text-xl mt-6 leading-relaxed fade-up font-inter" style="transition-delay: 0.2s">
+                            Delivering residential, commercial, and industrial projects with quality, innovation, and reliability. Your vision, our expertise.
+                        </p>
+                        <div class="flex flex-wrap gap-4 mt-8 fade-up" style="transition-delay: 0.3s">
+                            <a href="#projects" class="btn-primary bg-construction text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-orange-600 transform hover:scale-105 transition-all flex items-center">
+                                <i class="fas fa-eye mr-2"></i> View Projects
+                            </a>
+                            <a href="#quote" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-charcoal transition-all flex items-center">
+                                <i class="fas fa-file-alt mr-2"></i> Request Quote
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Stats -->
+                    <div class="hidden lg:grid grid-cols-2 gap-4 fade-right" style="transition-delay: 0.4s">
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="text-4xl font-bold text-construction font-poppins stat-number" data-target="500">0</div>
+                            <p class="text-gray-300 mt-2 text-sm">Projects Completed</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="text-4xl font-bold text-construction font-poppins stat-number" data-target="20">0</div>
+                            <p class="text-gray-300 mt-2 text-sm">Years Experience</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="text-4xl font-bold text-construction font-poppins stat-number" data-target="100">0</div>
+                            <p class="text-gray-300 mt-2 text-sm">Expert Engineers</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="text-4xl font-bold text-construction font-poppins stat-number" data-target="98">0</div>
+                            <p class="text-gray-300 mt-2 text-sm">Client Satisfaction %</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 lg:hidden fade-up" style="transition-delay: 0.5s">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-center">
+                        <div class="text-2xl font-bold text-construction font-poppins">500+</div>
+                        <p class="text-gray-300 mt-1 text-xs">Projects</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-center">
+                        <div class="text-2xl font-bold text-construction font-poppins">20+</div>
+                        <p class="text-gray-300 mt-1 text-xs">Years Exp.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-center">
+                        <div class="text-2xl font-bold text-construction font-poppins">100+</div>
+                        <p class="text-gray-300 mt-1 text-xs">Engineers</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20 text-center">
+                        <div class="text-2xl font-bold text-construction font-poppins">98%</div>
+                        <p class="text-gray-300 mt-1 text-xs">Satisfaction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white text-center z-10 floating">
+            <p class="text-sm mb-2 opacity-70">Scroll Down</p>
+            <i class="fas fa-chevron-down text-construction"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 lg:py-28 bg-white" id="about">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-left">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About TitanBuild" class="rounded-2xl shadow-2xl w-full h-[500px] object-cover">
+                        <div class="absolute -bottom-6 -right-6 bg-construction text-white px-8 py-6 rounded-2xl shadow-xl">
+                            <div class="text-3xl font-bold font-poppins">20+</div>
+                            <p class="text-sm">Years of Excellence</p>
+                        </div>
+                        <div class="absolute -top-4 -left-4 w-24 h-24 bg-construction/20 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="fade-right">
+                    <span class="text-construction font-semibold text-sm uppercase tracking-wider">About TitanBuild</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3 leading-tight">
+                        We Build Structures That <span class="gradient-text">Stand The Test of Time</span>
+                    </h2>
+                    <p class="text-gray-600 mt-6 text-lg leading-relaxed">
+                        Founded in 2004, TitanBuild Constructions has grown from a small local contractor to one of the region's most trusted construction firms. We specialize in delivering exceptional residential, commercial, industrial, and infrastructure projects that exceed expectations.
+                    </p>
+                    <p class="text-gray-600 mt-4 leading-relaxed">
+                        Our team of certified engineers, architects, and skilled craftsmen work together to transform your vision into reality with precision, quality materials, and innovative construction techniques.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-construction/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-bullseye text-construction"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Our Mission</h4>
+                                <p class="text-gray-500 text-xs">Delivering excellence</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-construction/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-eye text-construction"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Our Vision</h4>
+                                <p class="text-gray-500 text-xs">Leading the industry</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-construction/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-users text-construction"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Skilled Team</h4>
+                                <p class="text-gray-500 text-xs">500+ professionals</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-construction/10 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-tools text-construction"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-charcoal text-sm">Modern Equipment</h4>
+                                <p class="text-gray-500 text-xs">Latest technology</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#services" class="btn-primary inline-flex items-center bg-construction text-white px-8 py-4 rounded-lg font-semibold mt-8 hover:bg-orange-600 transform hover:scale-105 transition-all">
+                        <i class="fas fa-arrow-right mr-2"></i> Explore Services
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 lg:py-28 bg-gray-50" id="services">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">Our Services</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3">
+                    Comprehensive Construction <span class="gradient-text">Solutions</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">From concept to completion, we offer a full range of construction services tailored to meet your specific needs.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.1s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-home text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Residential Construction</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Custom homes, villas, and apartments built with premium materials and modern designs.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.2s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-city text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Commercial Construction</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Office buildings, shopping complexes, and commercial spaces designed for success.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.3s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-industry text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Industrial Construction</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Warehouses, factories, and industrial facilities built for efficiency and durability.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.4s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-hammer text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Renovation</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Transform existing spaces with modern upgrades, structural improvements, and aesthetic enhancements.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.5s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-drafting-compass text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Architecture & Design</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Innovative architectural designs that blend functionality with timeless aesthetics.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.6s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-tasks text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Project Management</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">End-to-end project management ensuring on-time, on-budget delivery with quality assurance.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.7s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-couch text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Interior Fit-Out</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Complete interior solutions from flooring to fixtures, creating stunning living and workspaces.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card bg-white rounded-2xl p-6 shadow-sm border border-gray-100 fade-up" style="transition-delay: 0.8s">
+                    <div class="service-icon w-14 h-14 bg-construction/10 rounded-xl flex items-center justify-center text-construction mb-5">
+                        <i class="fas fa-road text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold font-poppins text-charcoal">Infrastructure Dev.</h3>
+                    <p class="text-gray-500 text-sm mt-3 leading-relaxed">Roads, bridges, and public infrastructure projects built to the highest standards.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <a href="#quote" class="text-construction text-sm font-semibold hover:underline">Learn More <i class="fas fa-arrow-right ml-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="py-20 lg:py-28 bg-white" id="projects">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3">
+                    Our Featured <span class="gradient-text">Projects</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">Explore our showcase of completed projects that demonstrate our craftsmanship and dedication to excellence.</p>
+            </div>
+
+            <!-- Project Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12 fade-up">
+                <button class="project-filter active bg-construction text-white px-5 py-2 rounded-full text-sm font-medium transition-all" data-filter="all">All Projects</button>
+                <button class="project-filter bg-gray-100 text-gray-600 px-5 py-2 rounded-full text-sm font-medium hover:bg-construction hover:text-white transition-all" data-filter="residential">Residential</button>
+                <button class="project-filter bg-gray-100 text-gray-600 px-5 py-2 rounded-full text-sm font-medium hover:bg-construction hover:text-white transition-all" data-filter="commercial">Commercial</button>
+                <button class="project-filter bg-gray-100 text-gray-600 px-5 py-2 rounded-full text-sm font-medium hover:bg-construction hover:text-white transition-all" data-filter="industrial">Industrial</button>
+                <button class="project-filter bg-gray-100 text-gray-600 px-5 py-2 rounded-full text-sm font-medium hover:bg-construction hover:text-white transition-all" data-filter="infrastructure">Infrastructure</button>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" id="projectGrid">
+                <!-- Project 1 -->
+                <div class="project-card rounded-2xl shadow-lg project-item fade-up" data-category="residential" style="transition-delay: 0.1s">
+                    <div class="relative overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Villa" class="project-img w-full h-64 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-construction text-xs font-semibold uppercase">Residential</span>
+                                <h4 class="text-lg font-bold mt-1">Luxury Villa Complex</h4>
+                                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Beverly Hills, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white rounded-b-2xl border border-gray-100 border-t-0">
+                        <h4 class="font-bold text-charcoal">Luxury Villa Complex</h4>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1 text-construction"></i> Beverly Hills, CA</p>
+                        <span class="inline-block bg-construction/10 text-construction text-xs px-3 py-1 rounded-full mt-3 font-medium">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card rounded-2xl shadow-lg project-item fade-up" data-category="commercial" style="transition-delay: 0.2s">
+                    <div class="relative overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Office Tower" class="project-img w-full h-64 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-construction text-xs font-semibold uppercase">Commercial</span>
+                                <h4 class="text-lg font-bold mt-1">Titan Office Tower</h4>
+                                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Downtown, NYC</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white rounded-b-2xl border border-gray-100 border-t-0">
+                        <h4 class="font-bold text-charcoal">Titan Office Tower</h4>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1 text-construction"></i> Downtown, NYC</p>
+                        <span class="inline-block bg-construction/10 text-construction text-xs px-3 py-1 rounded-full mt-3 font-medium">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card rounded-2xl shadow-lg project-item fade-up" data-category="residential" style="transition-delay: 0.3s">
+                    <div class="relative overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Apartments" class="project-img w-full h-64 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-construction text-xs font-semibold uppercase">Residential</span>
+                                <h4 class="text-lg font-bold mt-1">Skyline Apartments</h4>
+                                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Miami, FL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white rounded-b-2xl border border-gray-100 border-t-0">
+                        <h4 class="font-bold text-charcoal">Skyline Apartments</h4>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1 text-construction"></i> Miami, FL</p>
+                        <span class="inline-block bg-construction/10 text-construction text-xs px-3 py-1 rounded-full mt-3 font-medium">Residential</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card rounded-2xl shadow-lg project-item fade-up" data-category="commercial" style="transition-delay: 0.4s">
+                    <div class="relative overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1567449303078-57ad995bd329?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Shopping Mall" class="project-img w-full h-64 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-construction text-xs font-semibold uppercase">Commercial</span>
+                                <h4 class="text-lg font-bold mt-1">Grand Shopping Mall</h4>
+                                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Chicago, IL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white rounded-b-2xl border border-gray-100 border-t-0">
+                        <h4 class="font-bold text-charcoal">Grand Shopping Mall</h4>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1 text-construction"></i> Chicago, IL</p>
+                        <span class="inline-block bg-construction/10 text-construction text-xs px-3 py-1 rounded-full mt-3 font-medium">Commercial</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card rounded-2xl shadow-lg project-item fade-up" data-category="industrial" style="transition-delay: 0.5s">
+                    <div class="relative overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Warehouse" class="project-img w-full h-64 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-construction text-xs font-semibold uppercase">Industrial</span>
+                                <h4 class="text-lg font-bold mt-1">Mega Warehouse Hub</h4>
+                                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> Houston, TX</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white rounded-b-2xl border border-gray-100 border-t-0">
+                        <h4 class="font-bold text-charcoal">Mega Warehouse Hub</h4>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1 text-construction"></i> Houston, TX</p>
+                        <span class="inline-block bg-construction/10 text-construction text-xs px-3 py-1 rounded-full mt-3 font-medium">Industrial</span>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="project-card rounded-2xl shadow-lg project-item fade-up" data-category="infrastructure" style="transition-delay: 0.6s">
+                    <div class="relative overflow-hidden rounded-t-2xl">
+                        <img src="https://images.unsplash.com/photo-1513464966221-90c36e6a8940?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bridge" class="project-img w-full h-64 object-cover">
+                        <div class="project-overlay absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/40 to-transparent flex items-end p-6">
+                            <div class="text-white">
+                                <span class="text-construction text-xs font-semibold uppercase">Infrastructure</span>
+                                <h4 class="text-lg font-bold mt-1">Metro Bridge Project</h4>
+                                <p class="text-gray-300 text-sm"><i class="fas fa-map-marker-alt mr-1"></i> San Francisco, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-5 bg-white rounded-b-2xl border border-gray-100 border-t-0">
+                        <h4 class="font-bold text-charcoal">Metro Bridge Project</h4>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fas fa-map-marker-alt mr-1 text-construction"></i> San Francisco, CA</p>
+                        <span class="inline-block bg-construction/10 text-construction text-xs px-3 py-1 rounded-full mt-3 font-medium">Infrastructure</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 lg:py-28 bg-charcoal" id="process">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">How We Work</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-white mt-3">
+                    Our Construction <span class="gradient-text">Process</span>
+                </h2>
+                <p class="text-gray-400 mt-4 text-lg">A streamlined approach that ensures quality, efficiency, and client satisfaction at every stage.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="timeline-item text-center fade-up" style="transition-delay: 0.1s">
+                    <div class="timeline-circle w-20 h-20 bg-white/10 border-2 border-construction rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-handshake text-construction text-2xl"></i>
+                    </div>
+                    <span class="text-construction font-bold text-sm">STEP 01</span>
+                    <h3 class="text-xl font-bold font-poppins text-white mt-2">Consultation</h3>
+                    <p class="text-gray-400 mt-3 text-sm leading-relaxed">We discuss your vision, requirements, budget, and timeline to create a comprehensive project brief.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-item text-center fade-up" style="transition-delay: 0.2s">
+                    <div class="timeline-circle w-20 h-20 bg-white/10 border-2 border-construction rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-clipboard-list text-construction text-2xl"></i>
+                    </div>
+                    <span class="text-construction font-bold text-sm">STEP 02</span>
+                    <h3 class="text-xl font-bold font-poppins text-white mt-2">Planning</h3>
+                    <p class="text-gray-400 mt-3 text-sm leading-relaxed">Detailed project planning including permits, scheduling, resource allocation, and risk assessment.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-item text-center fade-up" style="transition-delay: 0.3s">
+                    <div class="timeline-circle w-20 h-20 bg-white/10 border-2 border-construction rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-pencil-ruler text-construction text-2xl"></i>
+                    </div>
+                    <span class="text-construction font-bold text-sm">STEP 03</span>
+                    <h3 class="text-xl font-bold font-poppins text-white mt-2">Design</h3>
+                    <p class="text-gray-400 mt-3 text-sm leading-relaxed">Our architects create stunning designs with 3D visualizations, ensuring your vision comes to life.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-item text-center fade-up" style="transition-delay: 0.4s">
+                    <div class="timeline-circle w-20 h-20 bg-white/10 border-2 border-construction rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-hard-hat text-construction text-2xl"></i>
+                    </div>
+                    <span class="text-construction font-bold text-sm">STEP 04</span>
+                    <h3 class="text-xl font-bold font-poppins text-white mt-2">Construction</h3>
+                    <p class="text-gray-400 mt-3 text-sm leading-relaxed">Expert construction with regular progress updates, quality checks, and transparent communication.</p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-item text-center fade-up" style="transition-delay: 0.5s">
+                    <div class="timeline-circle w-20 h-20 bg-white/10 border-2 border-construction rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-search text-construction text-2xl"></i>
+                    </div>
+                    <span class="text-construction font-bold text-sm">STEP 05</span>
+                    <h3 class="text-xl font-bold font-poppins text-white mt-2">Inspection</h3>
+                    <p class="text-gray-400 mt-3 text-sm leading-relaxed">Thorough quality inspections, safety audits, and compliance checks before final delivery.</p>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="timeline-item text-center fade-up" style="transition-delay: 0.6s">
+                    <div class="timeline-circle w-20 h-20 bg-white/10 border-2 border-construction rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-key text-construction text-2xl"></i>
+                    </div>
+                    <span class="text-construction font-bold text-sm">STEP 06</span>
+                    <h3 class="text-xl font-bold font-poppins text-white mt-2">Handover</h3>
+                    <p class="text-gray-400 mt-3 text-sm leading-relaxed">Complete project handover with documentation, warranties, and ongoing maintenance support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20 lg:py-28 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">Why TitanBuild</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3">
+                    Why Choose <span class="gradient-text">Us?</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">We go beyond construction—we build lasting relationships based on trust, quality, and results.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-certificate text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Certified Professionals</h4>
+                    <p class="text-gray-500 text-sm mt-2">Licensed and certified team with decades of combined experience.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-gem text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Premium Materials</h4>
+                    <p class="text-gray-500 text-sm mt-2">Only the highest quality materials sourced from trusted suppliers.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.3s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-microchip text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Advanced Technology</h4>
+                    <p class="text-gray-500 text-sm mt-2">Cutting-edge construction technology and modern equipment.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.4s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dollar-sign text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Transparent Pricing</h4>
+                    <p class="text-gray-500 text-sm mt-2">No hidden costs. Clear, detailed quotes with honest pricing.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.5s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">On-Time Delivery</h4>
+                    <p class="text-gray-500 text-sm mt-2">We respect deadlines and deliver projects on schedule, every time.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.6s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shield-alt text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Safety Standards</h4>
+                    <p class="text-gray-500 text-sm mt-2">Strict safety protocols and compliance with all regulations.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.7s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Dedicated Support</h4>
+                    <p class="text-gray-500 text-sm mt-2">24/7 project support and a dedicated manager for every client.</p>
+                </div>
+
+                <div class="feature-card bg-white/50 rounded-2xl p-6 border border-gray-100 text-center fade-up" style="transition-delay: 0.8s">
+                    <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-construction text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold font-poppins text-charcoal">Proven Results</h4>
+                    <p class="text-gray-500 text-sm mt-2">500+ successful projects and 98% client satisfaction rate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 lg:py-28 bg-white" id="testimonials">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3">
+                    What Our Clients <span class="gradient-text">Say</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">Don't just take our word for it—hear from the clients who've experienced the TitanBuild difference.</p>
+            </div>
+
+            <div class="testimonial-slider relative" id="testimonialSlider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide">
+                        <div class="bg-gray-50 rounded-3xl p-8 lg:p-12 max-w-4xl mx-auto shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <div class="flex text-construction">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-400 text-sm ml-4">5.0 Rating</span>
+                            </div>
+                            <blockquote class="text-lg lg:text-xl text-gray-700 leading-relaxed italic">
+                                "TitanBuild transformed our dream home into reality. Their attention to detail, quality craftsmanship, and professionalism exceeded all expectations. From the initial consultation to the final handover, every step was seamless."
+                            </blockquote>
+                            <div class="flex items-center mt-8">
+                                <div class="w-14 h-14 rounded-full bg-construction/20 flex items-center justify-center">
+                                    <span class="text-construction font-bold text-lg">JM</span>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-charcoal font-poppins">James Mitchell</h4>
+                                    <p class="text-gray-500 text-sm">CEO, Mitchell Enterprises • Villa Project</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide">
+                        <div class="bg-gray-50 rounded-3xl p-8 lg:p-12 max-w-4xl mx-auto shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <div class="flex text-construction">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-400 text-sm ml-4">5.0 Rating</span>
+                            </div>
+                            <blockquote class="text-lg lg:text-xl text-gray-700 leading-relaxed italic">
+                                "We needed our office complex completed within an aggressive timeline. TitanBuild not only met the deadline but delivered exceptional quality. Their project management is second to none. Highly recommended!"
+                            </blockquote>
+                            <div class="flex items-center mt-8">
+                                <div class="w-14 h-14 rounded-full bg-construction/20 flex items-center justify-center">
+                                    <span class="text-construction font-bold text-lg">SR</span>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-charcoal font-poppins">Sarah Reynolds</h4>
+                                    <p class="text-gray-500 text-sm">Director, Reynolds Corp • Office Complex</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide">
+                        <div class="bg-gray-50 rounded-3xl p-8 lg:p-12 max-w-4xl mx-auto shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <div class="flex text-construction">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-400 text-sm ml-4">4.5 Rating</span>
+                            </div>
+                            <blockquote class="text-lg lg:text-xl text-gray-700 leading-relaxed italic">
+                                "Our warehouse project was complex, but TitanBuild handled it with incredible expertise. Their team communicated clearly throughout, managed costs perfectly, and the final result is exactly what we envisioned."
+                            </blockquote>
+                            <div class="flex items-center mt-8">
+                                <div class="w-14 h-14 rounded-full bg-construction/20 flex items-center justify-center">
+                                    <span class="text-construction font-bold text-lg">DK</span>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-bold text-charcoal font-poppins">David Kumar</h4>
+                                    <p class="text-gray-500 text-sm">Owner, Kumar Logistics • Industrial Warehouse</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center justify-center mt-8 space-x-4">
+                    <button class="w-12 h-12 rounded-full bg-construction/10 flex items-center justify-center text-construction hover:bg-construction hover:text-white transition-all" id="prevTestimonial" aria-label="Previous testimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="flex space-x-2" id="testimonialDots">
+                        <button class="w-3 h-3 rounded-full bg-construction" data-index="0" aria-label="Testimonial 1"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-300" data-index="1" aria-label="Testimonial 2"></button>
+                        <button class="w-3 h-3 rounded-full bg-gray-300" data-index="2" aria-label="Testimonial 3"></button>
+                    </div>
+                    <button class="w-12 h-12 rounded-full bg-construction/10 flex items-center justify-center text-construction hover:bg-construction hover:text-white transition-all" id="nextTestimonial" aria-label="Next testimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="py-20 lg:py-28 parallax-bg relative" style="background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(249, 115, 22, 0.85)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-white">
+                    Our Impact in <span class="text-white">Numbers</span>
+                </h2>
+                <p class="text-gray-300 mt-4 text-lg">Two decades of building trust, one project at a time.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="counter-box text-center fade-up" style="transition-delay: 0.1s">
+                    <div class="w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/20">
+                        <i class="fas fa-building text-construction text-3xl"></i>
+                    </div>
+                    <div class="text-4xl lg:text-5xl font-bold text-white font-poppins counter" data-target="500">0</div>
+                    <p class="text-gray-300 mt-2">Projects Completed</p>
+                </div>
+
+                <div class="counter-box text-center fade-up" style="transition-delay: 0.2s">
+                    <div class="w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/20">
+                        <i class="fas fa-users text-construction text-3xl"></i>
+                    </div>
+                    <div class="text-4xl lg:text-5xl font-bold text-white font-poppins counter" data-target="350">0</div>
+                    <p class="text-gray-300 mt-2">Happy Clients</p>
+                </div>
+
+                <div class="counter-box text-center fade-up" style="transition-delay: 0.3s">
+                    <div class="w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/20">
+                        <i class="fas fa-hard-hat text-construction text-3xl"></i>
+                    </div>
+                    <div class="text-4xl lg:text-5xl font-bold text-white font-poppins counter" data-target="250">0</div>
+                    <p class="text-gray-300 mt-2">Team Members</p>
+                </div>
+
+                <div class="counter-box text-center fade-up" style="transition-delay: 0.4s">
+                    <div class="w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-white/20">
+                        <i class="fas fa-map-marked-alt text-construction text-3xl"></i>
+                    </div>
+                    <div class="text-4xl lg:text-5xl font-bold text-white font-poppins counter" data-target="45">0</div>
+                    <p class="text-gray-300 mt-2">Cities Served</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Request Form -->
+    <section class="py-20 lg:py-28 bg-white" id="quote">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div class="fade-left">
+                    <span class="text-construction font-semibold text-sm uppercase tracking-wider">Get Started</span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3 leading-tight">
+                        Get Your Free <span class="gradient-text">Estimate</span> Today
+                    </h2>
+                    <p class="text-gray-600 mt-6 text-lg leading-relaxed">
+                        Ready to build your dream project? Fill out the form and our team will get back to you within 24 hours with a detailed, no-obligation estimate.
+                    </p>
+
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-construction/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-check-circle text-construction"></i>
+                            </div>
+                            <p class="text-gray-700">Free initial consultation & site inspection</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-construction/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-check-circle text-construction"></i>
+                            </div>
+                            <p class="text-gray-700">Detailed cost breakdown with no hidden fees</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-construction/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-check-circle text-construction"></i>
+                            </div>
+                            <p class="text-gray-700">Custom timeline & delivery schedule</p>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-construction/10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-check-circle text-construction"></i>
+                            </div>
+                            <p class="text-gray-700">Response within 24 hours guaranteed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-right">
+                    <form class="bg-gray-50 rounded-3xl p-8 lg:p-10 shadow-sm border border-gray-100" id="quoteForm">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-charcoal mb-2">Full Name *</label>
+                                <input type="text" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm" placeholder="John Doe" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-charcoal mb-2">Email *</label>
+                                <input type="email" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm" placeholder="john@example.com" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-charcoal mb-2">Phone *</label>
+                                <input type="tel" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm" placeholder="+1 (555) 123-4567" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-charcoal mb-2">Project Type *</label>
+                                <select class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm text-gray-500" required>
+                                    <option value="">Select Type</option>
+                                    <option>Residential</option>
+                                    <option>Commercial</option>
+                                    <option>Industrial</option>
+                                    <option>Renovation</option>
+                                    <option>Infrastructure</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-charcoal mb-2">Budget Range</label>
+                                <select class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm text-gray-500">
+                                    <option value="">Select Budget</option>
+                                    <option>Under $100,000</option>
+                                    <option>$100,000 - $500,000</option>
+                                    <option>$500,000 - $1M</option>
+                                    <option>$1M - $5M</option>
+                                    <option>$5M+</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-charcoal mb-2">Location</label>
+                                <input type="text" class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm" placeholder="City, State">
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-sm font-semibold text-charcoal mb-2">Project Details</label>
+                            <textarea class="form-input w-full px-4 py-3 rounded-xl border border-gray-200 outline-none text-sm resize-none" rows="4" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full bg-construction text-white py-4 rounded-xl font-semibold text-lg mt-6 hover:bg-orange-600 transform hover:scale-[1.02] transition-all flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i> Get Free Estimate
+                        </button>
+                        <p class="text-gray-400 text-xs text-center mt-3">By submitting, you agree to our privacy policy. We'll never share your data.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 lg:py-28 bg-gray-50" id="faq">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">FAQ</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">Find answers to common questions about our construction services.</p>
+            </div>
+
+            <div class="space-y-4" id="faqContainer">
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm fade-up">
+                    <button class="w-full p-6 text-left flex items-center justify-between faq-btn" aria-expanded="false">
+                        <span class="font-semibold text-charcoal font-poppins pr-4">How long does a typical residential project take?</span>
+                        <i class="fas fa-chevron-down faq-icon text-construction"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 text-sm leading-relaxed">The timeline varies based on project size and complexity. A standard home typically takes 6-12 months from groundbreaking to completion. Larger projects like apartment complexes may take 18-24 months. We provide detailed timelines during the planning phase and keep you updated throughout.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm fade-up">
+                    <button class="w-full p-6 text-left flex items-center justify-between faq-btn" aria-expanded="false">
+                        <span class="font-semibold text-charcoal font-poppins pr-4">What areas do you serve?</span>
+                        <i class="fas fa-chevron-down faq-icon text-construction"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 text-sm leading-relaxed">We operate across 45+ cities nationwide, with main offices in New York, Los Angeles, Chicago, Houston, and Miami. We also take on select international projects. Contact us to discuss availability in your area.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm fade-up">
+                    <button class="w-full p-6 text-left flex items-center justify-between faq-btn" aria-expanded="false">
+                        <span class="font-semibold text-charcoal font-poppins pr-4">Do you provide warranties on your construction work?</span>
+                        <i class="fas fa-chevron-down faq-icon text-construction"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 text-sm leading-relaxed">Yes! All our projects come with comprehensive warranties. Structural elements are covered for 10 years, and general workmanship for 2-5 years depending on the scope. We also offer extended maintenance packages for complete peace of mind.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm fade-up">
+                    <button class="w-full p-6 text-left flex items-center justify-between faq-btn" aria-expanded="false">
+                        <span class="font-semibold text-charcoal font-poppins pr-4">How do you handle project budget overruns?</span>
+                        <i class="fas fa-chevron-down faq-icon text-construction"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 text-sm leading-relaxed">We pride ourselves on transparent pricing and careful budget management. Our detailed estimates include contingency planning. Any potential changes that affect the budget are communicated and approved before proceeding. We've maintained a 95% on-budget delivery rate.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm fade-up">
+                    <button class="w-full p-6 text-left flex items-center justify-between faq-btn" aria-expanded="false">
+                        <span class="font-semibold text-charcoal font-poppins pr-4">Can you work with my architect's existing designs?</span>
+                        <i class="fas fa-chevron-down faq-icon text-construction"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 text-sm leading-relaxed">Absolutely! We regularly collaborate with external architects and designers. We'll review the plans, provide constructability feedback, and ensure seamless execution of the design vision. Our in-house team can also assist with modifications if needed.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm fade-up">
+                    <button class="w-full p-6 text-left flex items-center justify-between faq-btn" aria-expanded="false">
+                        <span class="font-semibold text-charcoal font-poppins pr-4">What financing options do you offer?</span>
+                        <i class="fas fa-chevron-down faq-icon text-construction"></i>
+                    </button>
+                    <div class="faq-answer px-6 pb-6">
+                        <p class="text-gray-600 text-sm leading-relaxed">We offer flexible payment schedules based on project milestones, and we work with several partner banks to provide construction financing options. We can also assist with securing project-specific loans and have relationships with lenders who specialize in construction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-20 lg:py-28 bg-white" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 fade-up">
+                <span class="text-construction font-semibold text-sm uppercase tracking-wider">Contact Us</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-poppins text-charcoal mt-3">
+                    Get In <span class="gradient-text">Touch</span>
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">Have a question or ready to start your project? We'd love to hear from you.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center">
+                        <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-construction text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold font-poppins text-charcoal text-lg">Our Office</h4>
+                        <p class="text-gray-500 mt-2 text-sm leading-relaxed">1234 Construction Ave, Suite 500<br>New York, NY 10001<br>United States</p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.2s">
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center">
+                        <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-phone-alt text-construction text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold font-poppins text-charcoal text-lg">Call Us</h4>
+                        <p class="text-gray-500 mt-2 text-sm">+1 (555) 123-4567</p>
+                        <p class="text-gray-500 text-sm">+1 (555) 987-6543</p>
+                        <p class="text-construction text-sm mt-2 font-medium">Mon - Sat: 8AM - 6PM</p>
+                    </div>
+                </div>
+
+                <div class="fade-up" style="transition-delay: 0.3s">
+                    <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100 text-center">
+                        <div class="w-16 h-16 bg-construction/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-envelope text-construction text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold font-poppins text-charcoal text-lg">Email Us</h4>
+                        <p class="text-gray-500 mt-2 text-sm">info@titanbuild.com</p>
+                        <p class="text-gray-500 text-sm">projects@titanbuild.com</p>
+                        <p class="text-construction text-sm mt-2 font-medium">Response within 24hrs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="mt-12 rounded-3xl overflow-hidden shadow-lg border border-gray-100 fade-up">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.30591910525!2d-74.25986432970718!3d40.69714941378113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1635789012345!5m2!1sen!2s" 
+                    width="100%" 
+                    height="400" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="TitanBuild Office Location">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-20 lg:py-28 bg-charcoal relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-construction rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-construction rounded-full translate-x-1/2 translate-y-1/2"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 fade-up">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold font-poppins text-white leading-tight">
+                Ready To Build Something <span class="gradient-text">Extraordinary?</span>
+            </h2>
+            <p class="text-gray-400 mt-6 text-lg lg:text-xl max-w-2xl mx-auto">
+                Let's turn your construction vision into reality. Get in touch today for a free consultation and personalized quote.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 mt-10">
+                <a href="#quote" class="btn-primary bg-construction text-white px-10 py-4 rounded-xl font-semibold text-lg hover:bg-orange-600 transform hover:scale-105 transition-all flex items-center">
+                    <i class="fas fa-paper-plane mr-2"></i> Request Quote
+                </a>
+                <a href="#contact" class="border-2 border-white text-white px-10 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-charcoal transition-all flex items-center">
+                    <i class="fas fa-phone mr-2"></i> Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12">
+                <!-- Company Info -->
+                <div>
+                    <a href="#home" class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-construction rounded-lg flex items-center justify-center">
+                            <i class="fas fa-building text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-bold font-poppins text-white">TITAN<span class="text-construction">BUILD</span></span>
+                    </a>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Building excellence since 2004. We are a premier construction company delivering residential, commercial, and industrial projects with unmatched quality and expertise.</p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-construction hover:text-white transition-all" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-construction hover:text-white transition-all" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-construction hover:text-white transition-all" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:bg-construction hover:text-white transition-all" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold font-poppins text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 text-sm hover:text-construction transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 text-sm hover:text-construction transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Services</a></li>
+                        <li><a href="#projects" class="text-gray-400 text-sm hover:text-construction transition-colors">Projects</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 text-sm hover:text-construction transition-colors">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 text-sm hover:text-construction transition-colors">Contact</a></li>
+                        <li><a href="#quote" class="text-gray-400 text-sm hover:text-construction transition-colors">Get Quote</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-white font-bold font-poppins text-lg mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Residential Construction</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Commercial Construction</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Industrial Construction</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Renovation</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Architecture & Design</a></li>
+                        <li><a href="#services" class="text-gray-400 text-sm hover:text-construction transition-colors">Project Management</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold font-poppins text-lg mb-6">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-4">Subscribe to get updates on our latest projects and company news.</p>
+                    <form class="mb-6" id="newsletterForm">
+                        <div class="flex">
+                            <input type="email" class="flex-1 px-4 py-3 rounded-l-lg bg-gray-800 border border-gray-700 text-white text-sm outline-none focus:border-construction" placeholder="Your email" required>
+                            <button type="submit" class="bg-construction text-white px-4 py-3 rounded-r-lg hover:bg-orange-600 transition-colors" aria-label="Subscribe">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <div class="space-y-2">
+                        <p class="text-gray-400 text-sm"><i class="fas fa-map-marker-alt text-construction mr-2"></i>1234 Construction Ave, NYC</p>
+                        <p class="text-gray-400 text-sm"><i class="fas fa-phone text-construction mr-2"></i>+1 (555) 123-4567</p>
+                        <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-construction mr-2"></i>info@titanbuild.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-gray-500 text-sm">&copy; 2024 TitanBuild Constructions. All rights reserved.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-gray-500 text-sm hover:text-construction transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 text-sm hover:text-construction transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-500 text-sm hover:text-construction transition-colors">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top fixed bottom-8 right-8 w-14 h-14 bg-construction text-white rounded-full shadow-lg flex items-center justify-center hover:bg-orange-600 transition-all z-40 hover:scale-110" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-chevron-up text-lg"></i>
+    </button>
+
+    <!-- Sticky CTA (Mobile) -->
+    <a href="#quote" class="sticky-cta fixed bottom-0 left-0 w-full bg-construction text-white py-3 text-center font-semibold z-30 lg:hidden flex items-center justify-center" id="stickyCta">
+        <i class="fas fa-phone mr-2"></i> Get Free Quote
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        });
+
+        mobileMenuClose.addEventListener('click', function() {
+            mobileMenu.classList.remove('open');
+            document.body.style.overflow = '';
+        });
+
+        mobileLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Scroll Reveal Animation
+        function revealElements() {
+            const elements = document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in');
+            const windowHeight = window.innerHeight;
+
+            elements.forEach(function(element) {
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 100;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealElements);
+        window.addEventListener('load', function() {
+            setTimeout(revealElements, 200);
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter, .stat-number');
+            
+            counters.forEach(function(counter) {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const elementTop = counter.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 100 && !counter.classList.contains('counted')) {
+                    counter.classList.add('counted');
+                    let current = 0;
+                    const increment = target / 60;
+                    const duration = 2000;
+                    const stepTime = duration / 60;
+
+                    const timer = setInterval(function() {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        counter.textContent = Math.floor(current) + (target >= 98 ? (counter.closest('.stat-number') ? '' : '%') : '+');
+                        if (counter.classList.contains('stat-number') && target === 98) {
+                            counter.textContent = Math.floor(current) + '%';
+                        } else if (!counter.classList.contains('stat-number')) {
+                            counter.textContent = Math.floor(current) + '+';
+                        }
+                    }, stepTime);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateCounters);
+        window.addEventListener('load', function() {
+            setTimeout(animateCounters, 2000);
+        });
+
+        // Testimonial Slider
+        let currentTestimonial = 0;
+        const testimonialTrack = document.getElementById('testimonialTrack');
+        const totalTestimonials = 3;
+        const dots = document.querySelectorAll('#testimonialDots button');
+
+        function updateTestimonial(index) {
+            testimonialTrack.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach(function(dot, i) {
+                dot.classList.toggle('bg-construction', i === index);
+                dot.classList.toggle('bg-gray-300', i !== index);
+            });
+        }
+
+        document.getElementById('nextTestimonial').addEventListener('click', function() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            updateTestimonial(currentTestimonial);
+        });
+
+        document.getElementById('prevTestimonial').addEventListener('click', function() {
+            currentTestimonial = (currentTestimonial - 1 + totalTestimonials) % totalTestimonials;
+            updateTestimonial(currentTestimonial);
+        });
+
+        dots.forEach(function(dot) {
+            dot.addEventListener('click', function() {
+                currentTestimonial = parseInt(dot.getAttribute('data-index'));
+                updateTestimonial(currentTestimonial);
+            });
+        });
+
+        // Auto slide testimonials
+        setInterval(function() {
+            currentTestimonial = (currentTestimonial + 1) % totalTestimonials;
+            updateTestimonial(currentTestimonial);
+        }, 6000);
+
+        // Project Filter
+        const filterBtns = document.querySelectorAll('.project-filter');
+        const projectItems = document.querySelectorAll('.project-item');
+
+        filterBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const filter = btn.getAttribute('data-filter');
+
+                filterBtns.forEach(function(b) {
+                    b.classList.remove('bg-construction', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                btn.classList.add('bg-construction', 'text-white');
+                btn.classList.remove('bg-gray-100', 'text-gray-600');
+
+                projectItems.forEach(function(item) {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                        setTimeout(function() {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 50);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(function() {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // FAQ Accordion
+        const faqBtns = document.querySelectorAll('.faq-btn');
+
+        faqBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                const faqItem = btn.parentElement;
+                const isActive = faqItem.classList.contains('active');
+
+                // Close all
+                document.querySelectorAll('.faq-item').forEach(function(item) {
+                    item.classList.remove('active');
+                });
+
+                // Toggle clicked
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Back to Top
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Sticky CTA
+        const stickyCta = document.getElementById('stickyCta');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 800) {
+                stickyCta.classList.add('visible');
+            } else {
+                stickyCta.classList.remove('visible');
+            }
+        });
+
+        // Form Submission
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+            btn.disabled = true;
+
+            setTimeout(function() {
+                btn.innerHTML = '<i class="fas fa-check mr-2"></i> Message Sent!';
+                btn.classList.remove('bg-construction');
+                btn.classList.add('bg-green-500');
+
+                setTimeout(function() {
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                    btn.classList.add('bg-construction');
+                    btn.classList.remove('bg-green-500');
+                    document.getElementById('quoteForm').reset();
+                }, 3000);
+            }, 2000);
+        });
+
+        // Newsletter Form
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(function() {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i>';
+                document.getElementById('newsletterForm').reset();
+            }, 2000);
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Active nav link highlighting
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', function() {
+            let current = '';
+            sections.forEach(function(section) {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(function(link) {
+                link.classList.remove('text-construction');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-construction');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
